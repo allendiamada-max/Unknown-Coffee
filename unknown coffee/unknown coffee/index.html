@@ -1,0 +1,201 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2d1d17">
+  <title>The Unknown Coffee</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#">
+    <span class="brand-mark">U</span>
+    <span>THE UNKNOWN COFFEE<small>YOUR DAILY PAUSE</small></span>
+  </a>
+
+  <nav>
+    <a href="#menu">Menu</a>
+    <a href="#how">How it works</a>
+    <button type="button" id="open-cart" class="button button-dark">
+      Cart <b id="cart-count">0</b>
+    </button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">A better way to order</p>
+    <h1>Your coffee.<br><i>Your moment.</i></h1>
+    <p>Browse the menu, choose your drink, and send your order straight to our team. A simpler, clearer coffee shop experience.</p>
+    <a class="button button-light" href="#menu">Explore the menu ↗</a>
+  </div>
+
+  <div class="hero-art" aria-hidden="true">
+    <div class="steam">〰</div>
+    <div class="cup"><span>THE UNKNOWN</span></div>
+    <div class="hero-note">made for your everyday</div>
+  </div>
+</section>
+
+<main>
+  <section class="section" id="menu">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Find your favourite</p>
+        <h2>On the menu</h2>
+      </div>
+      <p>Choose a drink and add it to your order.</p>
+    </div>
+
+    <div class="filters" id="filters">
+      <button type="button" class="filter active"
+        data-category="All" aria-pressed="true">
+        All drinks
+      </button>
+
+      <button type="button" class="filter"
+        data-category="Coffee" aria-pressed="false">
+        Coffee
+      </button>
+
+      <button type="button" class="filter"
+        data-category="Non-coffee" aria-pressed="false">
+        Non-coffee
+      </button>
+
+      <button type="button" class="filter"
+        data-category="Cold" aria-pressed="false">
+        Cold drinks
+      </button>
+    </div>
+
+    <div id="menu-grid" class="menu-grid">
+      <p class="muted">Loading menu…</p>
+    </div>
+  </section>
+
+  <section class="info-strip" id="how">
+    <article>
+      <span>☕</span>
+      <div>
+        <h3>Browse the menu</h3>
+        <p>View drinks, descriptions, and prices.</p>
+      </div>
+    </article>
+
+    <article>
+      <span>＋</span>
+      <div>
+        <h3>Build your order</h3>
+        <p>Select drinks and review your order summary.</p>
+      </div>
+    </article>
+
+    <article>
+      <span>↗</span>
+      <div>
+        <h3>Send to our team</h3>
+        <p>Staff can receive and update your order.</p>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <strong>The Unknown Coffee</strong>
+  <span>From choosing a drink to placing an order — simple, clear, and convenient.</span>
+  <span>© <span id="year"></span> The Unknown Coffee</span>
+</footer>
+
+<div class="overlay" id="cart-overlay" aria-hidden="true">
+  <section class="dialog">
+    <div class="dialog-heading">
+      <h2>Your order</h2>
+      <button type="button" class="icon-button"
+        data-close="cart-overlay" aria-label="Close">×</button>
+    </div>
+    <div id="cart-content"></div>
+  </section>
+</div>
+
+<div class="overlay" id="account-overlay" aria-hidden="true">
+  <section class="dialog narrow">
+    <div class="dialog-heading">
+      <h2 id="account-title">Sign in</h2>
+      <button type="button" class="icon-button"
+        data-close="account-overlay" aria-label="Close">×</button>
+    </div>
+
+    <p class="muted small">Sign in to submit orders and view your order history.</p>
+
+    <form id="auth-form">
+      <label>
+        Email
+        <input id="auth-email" type="email" autocomplete="email" required>
+      </label>
+
+      <label>
+        Password
+        <input id="auth-password" type="password" minlength="6"
+          autocomplete="current-password" required>
+      </label>
+
+      <button type="submit" class="button button-dark full" id="auth-submit">
+        Sign in
+      </button>
+    </form>
+
+    <p class="small center" id="auth-toggle">
+      New here?
+      <button type="button" class="text-button" id="switch-auth">
+        Create an account
+      </button>
+    </p>
+
+    <p class="form-message" id="auth-message" role="status"></p>
+  </section>
+</div>
+
+<div class="overlay" id="orders-overlay" aria-hidden="true">
+  <section class="dialog">
+    <div class="dialog-heading">
+      <h2>My orders</h2>
+      <button type="button" class="icon-button"
+        data-close="orders-overlay">×</button>
+    </div>
+    <div id="my-orders"></div>
+  </section>
+</div>
+
+<div class="overlay" id="admin-overlay" aria-hidden="true">
+  <section class="dialog wide">
+    <div class="dialog-heading">
+      <div>
+        <p class="eyebrow">Staff workspace</p>
+        <h2>Order dashboard</h2>
+      </div>
+      <button type="button" class="icon-button"
+        data-close="admin-overlay">×</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button type="button" class="filter active" data-admin-tab="orders">
+        Orders
+      </button>
+      <button type="button" class="filter" data-admin-tab="products">
+        Products
+      </button>
+    </div>
+
+    <div id="admin-content"></div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
